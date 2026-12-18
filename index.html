@@ -1,1 +1,1152 @@
-<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="ISI_CLIENT_KEY_ANDA"></script>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4A1D2F">
+  <meta name="description" content="Rasa & Cerita - Aplikasi Web Pillow Talk & Deep Talk untuk Pasangan.">
+  <title>Rasa & Cerita - Aplikasi Web Pillow Talk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- =========================================================
+       [WAJIB GANTI 1]: Ganti ISI_CLIENT_KEY_ANDA dengan Client Key Midtrans Anda
+       (Contoh Sandbox: SB-Mid-client-xxxxxxxx)
+       ========================================================= -->
+  <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-server-R1~k5z-aGvOWdVGKNN~kT9eF"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234A1D2F'/%3E%3Cpath d='M256 416s-144-89.6-144-200c0-48 38.4-88 88-88 28.8 0 54.4 14.4 56 32 1.6-17.6 27.2-32 56-32 49.6 0 88 40 88 88 0 110.4-144 200-144 200z' fill='%23E299A8'/%3E%3C/svg%3E">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .bg-velvet {
+      background: radial-gradient(circle at top right, #5C223A 0%, #2A0D19 48%, #16060D 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(226, 153, 168, 0.24);
+      backdrop-filter: blur(12px);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-anim { animation: fadeSlide 0.28s ease-out; }
+  </style>
+</head>
+<body class="bg-velvet text-[#F8E8EE] min-h-screen antialiased selection:bg-rose-400/30">
+
+  <!-- Bedtime Warm Amber Overlay -->
+  <div id="bedtime-overlay" class="fixed inset-0 pointer-events-none z-50 transition-opacity duration-300 opacity-0" style="background: rgba(255, 130, 30, 0.22); mix-blend-mode: multiply;"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] bg-stone-900/95 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-2xl border border-white/10 opacity-0 pointer-events-none transition-all duration-200 max-w-[90vw] text-center"></div>
+
+  <!-- =========================================================
+       LAYAR LOGIN / PROFIL PASANGAN
+       ========================================================= -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <div class="text-center mb-6">
+        <div class="text-4xl mb-2">💞</div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">Rasa &amp; Cerita</h1>
+        <p class="text-xs sm:text-sm text-rose-100/80 mt-1">Ruang <em>pillow talk</em> &amp; obrolan hangat bareng pasangan</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Email</label>
+          <input id="login-email" type="email" required placeholder="contoh@email.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/20 text-sm text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-rose-200 mb-1.5">Nama Kamu</label>
+            <input id="login-user" type="text" required placeholder="Nama panggilanmu"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/20 text-sm text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-rose-200 mb-1.5">Nama Pasangan</label>
+            <input id="login-partner" type="text" required placeholder="Nama pasanganmu"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/20 text-sm text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Status Hubungan</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/15 cursor-pointer hover:bg-white/10 transition text-xs sm:text-sm font-semibold">
+              <input type="radio" name="login-status" value="nikah" checked class="accent-rose-400">
+              <span>💍 Menikah</span>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/15 cursor-pointer hover:bg-white/10 transition text-xs sm:text-sm font-semibold">
+              <input type="radio" name="login-status" value="pacaran" class="accent-rose-400">
+              <span>💕 Pacaran</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Peran Kamu (di perangkat ini)</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/15 cursor-pointer hover:bg-white/10 transition text-xs font-semibold">
+              <input type="radio" name="login-role" value="male" checked class="accent-rose-400">
+              <span id="role-label-male">👨 Suami</span>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/15 cursor-pointer hover:bg-white/10 transition text-xs font-semibold">
+              <input type="radio" name="login-role" value="female" class="accent-rose-400">
+              <span id="role-label-female">👩 Istri</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Kode Pasangan (opsional untuk 2 perangkat)</label>
+          <input id="login-room" type="text" placeholder="Contoh: RASA-123"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/20 text-sm text-white uppercase placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+        </div>
+        <button type="submit"
+          class="w-full py-3 rounded-full bg-gradient-to-r from-[#E299A8] to-[#9F1239] text-white font-bold text-sm shadow-lg shadow-rose-950/50 hover:opacity-95 active:scale-[0.99] transition">
+          Masuk ke Aplikasi Web
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APLIKASI UTAMA
+       ========================================================= -->
+  <div id="app-shell" class="hidden max-w-4xl mx-auto px-4 pt-5 pb-24">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">💞</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Rasa &amp; Cerita</h1>
+        </div>
+        <p id="profile-greeting" class="text-xs sm:text-sm text-rose-200/80 mt-0.5">Memuat profil...</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="streak-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-200 border border-orange-400/30">🔥 Streak 1 Malam</span>
+        <button onclick="App.openBillingModal()" id="premium-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-rose-100 border border-white/15 hover:bg-white/15 transition">
+          Free Plan
+        </button>
+        <button onclick="App.logoutProfile()" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-rose-200/80 border border-white/10 hover:bg-white/10 transition" title="Ganti akun/profil">
+          Ubah Profil
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Control Bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+      <button onclick="App.toggleRain()" id="btn-rain" class="glass-card rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold hover:bg-white/10 transition flex items-center justify-center gap-1.5">
+        🌧️ Hujan: OFF
+      </button>
+      <button onclick="App.toggleBedtime()" id="btn-bedtime" class="glass-card rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold hover:bg-white/10 transition flex items-center justify-center gap-1.5">
+        🕯️ Redup: OFF
+      </button>
+      <button onclick="App.spinTurn()" class="glass-card rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold hover:bg-white/10 transition flex items-center justify-center gap-1.5">
+        🎲 Undi Giliran
+      </button>
+      <button onclick="App.shareQuestion()" class="glass-card rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold hover:bg-white/10 transition flex items-center justify-center gap-1.5">
+        📤 Bagikan
+      </button>
+    </div>
+
+    <!-- Hasil Undian Giliran -->
+    <div id="spin-banner" class="hidden mb-5 px-4 py-2.5 rounded-2xl bg-rose-400/15 border border-rose-300/30 text-center text-sm font-bold text-rose-100"></div>
+
+    <!-- Kategori Pertanyaan -->
+    <nav class="flex flex-wrap gap-2 mb-5">
+      <button onclick="App.selectCategory('deeptalk')" data-cat="deeptalk" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#E299A8] text-[#2A0D19] transition">
+        💬 Deep Talk
+      </button>
+      <button onclick="App.selectCategory('romantis')" data-cat="romantis" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-rose-100 hover:bg-white/15 transition">
+        💕 Romantis
+      </button>
+      <button onclick="App.selectCategory('aksi')" data-cat="aksi" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-rose-100 hover:bg-white/15 transition">
+        💌 Tantangan Manis
+      </button>
+      <button onclick="App.selectCategory('intim')" data-cat="intim" id="cat-btn-intim" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-rose-900/70 text-rose-100 border border-rose-400/30 hover:bg-rose-800/80 transition">
+        👑 Obrolan Intim (Pro)
+      </button>
+      <button onclick="App.selectCategory('custom')" data-cat="custom" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-rose-100 hover:bg-white/15 transition">
+        ✍️ Kustom
+      </button>
+    </nav>
+
+    <!-- Kartu Utama Pertanyaan -->
+    <main class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl mb-6 text-center relative overflow-hidden">
+      <span id="card-badge" class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold bg-rose-400/20 text-rose-200 border border-rose-300/25 mb-5">
+        💬 Deep Talk
+      </span>
+
+      <p id="card-text" class="card-anim text-lg sm:text-2xl font-semibold leading-relaxed text-white min-h-[96px] flex items-center justify-center max-w-2xl mx-auto">
+        Apa hal kecil minggu ini yang diam-diam bikin kamu merasa lelah tapi belum sempat kamu ceritakan?
+      </p>
+
+      <div id="premium-cta-wrap" class="hidden mt-6">
+        <button onclick="App.openPremiumModal()" class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 text-stone-950 font-extrabold text-sm shadow-lg hover:opacity-95 transition">
+          👑 Buka Akses Premium (Rp25.000/thn)
+        </button>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="App.nextCard()" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#E299A8] to-[#9F1239] text-white font-bold text-sm shadow-lg hover:opacity-95 active:scale-[0.98] transition">
+          🔄 Pertanyaan Berikutnya
+        </button>
+        <button onclick="App.saveCurrentToMemory()" class="px-5 py-3 rounded-full bg-white/10 border border-white/15 text-rose-100 font-semibold text-sm hover:bg-white/15 transition">
+          ❤️ Simpan ke Memori
+        </button>
+      </div>
+
+      <!-- Form Pertanyaan Intim Buatan Sendiri (Hanya muncul di tab Obrolan Intim + Premium) -->
+      <div id="custom-intimate-box" class="hidden mt-6 pt-5 border-t border-rose-300/20 max-w-xl mx-auto text-left">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label id="custom-intimate-label" class="block text-xs font-bold text-rose-200">🔥 Tambah Pertanyaan Intim Rahasia</label>
+          <button onclick="App.copySyncCode('intim')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-rose-100 transition">
+            📤 Salin Kode untuk HP Pasangan
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <input id="custom-intimate-input" type="text" placeholder="Tulis pertanyaan intim rahasia untuk pasanganmu..."
+            class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-rose-300/25 text-xs sm:text-sm text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+          <button onclick="App.addCustomIntimateQuestion()" class="px-4 py-2 rounded-xl bg-rose-400 text-[#2A0D19] font-extrabold text-xs sm:text-sm hover:opacity-90 transition">
+            + Tambah
+          </button>
+        </div>
+        <p id="custom-intimate-count" class="text-[11px] text-rose-200/70 mt-1.5">0 pertanyaan intim rahasia tersimpan.</p>
+      </div>
+    </main>
+
+    <!-- Grid Fitur Tambahan: Pertanyaan Rahasia, Privasi PIN, Jurnal Memori -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Pertanyaan Rahasia per Peran -->
+      <div class="glass-card rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <h2 class="text-sm font-bold text-white">✍️ Pertanyaan Rahasia</h2>
+          <span id="room-code-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-400/20 text-rose-200 font-bold">Kode: LOKAL</span>
+        </div>
+        <p id="custom-role-desc" class="text-xs text-rose-200/70 mb-3">Pertanyaan ini disimpan terpisah per peran agar tidak terlihat oleh pasangan sebelum dibuka.</p>
+        <div class="flex gap-2 mb-2.5">
+          <input id="custom-input" type="text" placeholder="Tulis pertanyaan rahasia..."
+            class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-white/20 text-xs sm:text-sm text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+          <button onclick="App.addCustomQuestion()" class="px-4 py-2 rounded-xl bg-[#E299A8] text-[#2A0D19] font-bold text-xs sm:text-sm hover:opacity-90 transition">
+            Simpan
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <p id="custom-count" class="text-[11px] text-rose-200/70">0 pertanyaan rahasia tersimpan.</p>
+          <div class="flex gap-1.5">
+            <button onclick="App.copySyncCode('general')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-rose-100 transition">
+              📤 Salin
+            </button>
+            <button onclick="App.importSyncCode()" class="px-2.5 py-1 rounded-lg bg-rose-400/20 hover:bg-rose-400/30 text-[10px] font-bold text-rose-100 transition">
+              📥 Tempel dari Pasangan
+            </button>
+          </div>
+        </div>
+        <textarea id="sync-import-input" rows="2" placeholder="Tempel kode pertanyaan dari HP pasangan di sini lalu klik Tempel..."
+          class="hidden w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-[11px] text-white placeholder-rose-200/40 focus:outline-none"></textarea>
+      </div>
+
+      <!-- Kunci PIN Privasi -->
+      <div class="glass-card rounded-3xl p-5">
+        <h2 class="text-sm font-bold text-white mb-1">🔒 Kunci PIN Privasi</h2>
+        <p class="text-xs text-rose-200/70 mb-3">Lindungi obrolan &amp; jurnal memori dengan 4 digit angka.</p>
+        <div class="flex gap-2">
+          <input id="pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="4 digit angka"
+            class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-white/20 text-xs sm:text-sm text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+          <button id="btn-pin-toggle" onclick="App.togglePin()" class="px-4 py-2 rounded-xl bg-white/15 text-white font-bold text-xs sm:text-sm hover:bg-white/25 transition">
+            Aktifkan PIN
+          </button>
+        </div>
+      </div>
+
+      <!-- Jurnal Memori -->
+      <div class="glass-card rounded-3xl p-5 md:col-span-2">
+        <h2 class="text-sm font-bold text-white mb-1">📖 Jurnal Memori / Jawaban Favorit</h2>
+        <p class="text-xs text-rose-200/70 mb-3">Catat jawaban manis atau momen berkesan dari sesi pillow talk kalian.</p>
+        <div class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input id="memory-input" type="text" placeholder="Tulis momen atau jawaban favorit malam ini..."
+            class="flex-1 px-3 py-2.5 rounded-xl bg-black/30 border border-white/20 text-xs sm:text-sm text-white placeholder-rose-200/40 focus:outline-none focus:border-rose-300">
+          <button onclick="App.addMemory()" class="px-5 py-2.5 rounded-xl bg-[#E299A8] text-[#2A0D19] font-bold text-xs sm:text-sm hover:opacity-90 transition">
+            Simpan Memori
+          </button>
+        </div>
+        <div id="memory-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODAL UPGRADE PREMIUM (BERBAYAR)
+       ========================================================= -->
+  <div id="premium-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-6 bg-gradient-to-b from-[#3B1224] to-[#1D0912] border border-amber-400/40 shadow-2xl text-center">
+      <div class="text-4xl mb-1">👑</div>
+      <h3 class="text-xl font-extrabold text-amber-200">Obrolan Intim Premium</h3>
+      <p class="text-xs text-rose-100/80 mt-1 mb-4">Buka seluruh 15+ pertanyaan hangat, romantis &amp; fantasi khusus pasutri.</p>
+
+      <!-- Paket Harga -->
+      <div class="grid grid-cols-2 gap-2.5 mb-4 text-left">
+        <button id="plan-yearly" onclick="App.selectPlan('yearly')" class="p-3 rounded-2xl border border-amber-400 bg-amber-400/15 transition">
+          <div class="text-[11px] text-amber-100/80">Tahunan</div>
+          <div class="text-lg font-extrabold text-amber-200">Rp25.000</div>
+          <div class="text-[10px] text-rose-100/70">per tahun</div>
+        </button>
+        <button id="plan-lifetime" onclick="App.selectPlan('lifetime')" class="p-3 rounded-2xl border border-white/15 bg-white/5 relative transition">
+          <span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-400 text-stone-950">HEMAT</span>
+          <div class="text-[11px] text-amber-100/80">Seumur Hidup</div>
+          <div class="text-lg font-extrabold text-amber-200">Rp49.000</div>
+          <div class="text-[10px] text-rose-100/70">sekali bayar</div>
+        </button>
+      </div>
+
+      <!-- Rincian Fitur -->
+      <div class="text-left text-xs bg-white/5 rounded-2xl p-3.5 mb-4 space-y-1.5 text-rose-50/90">
+        <div>✅ Akses penuh <b>Obrolan Intim (18+ Pasutri)</b></div>
+        <div>✅ Termasuk topik fantasi &amp; eksplorasi romantis</div>
+        <div>✅ Update pertanyaan romantis berkala</div>
+        <div>✅ Privasi aman dengan <b>Kunci PIN 4 digit</b></div>
+      </div>
+
+      <button id="btn-pay-submit" onclick="App.processCheckout()" class="w-full py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 text-stone-950 font-extrabold text-sm shadow-lg mb-3">
+        Bayar Sekarang • Rp25.000 / tahun
+      </button>
+
+      <!-- Voucher -->
+      <div class="flex gap-2 mb-2">
+        <input id="voucher-input" type="text" placeholder="Kode voucher (PASUTRI18)"
+          class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-white/20 text-xs text-white placeholder-rose-200/40 focus:outline-none">
+        <button onclick="App.claimVoucher()" class="px-4 py-2 rounded-xl bg-white/15 text-white font-bold text-xs hover:bg-white/25">Klaim</button>
+      </div>
+      <button onclick="App.closePremiumModal()" class="w-full py-2 text-xs text-rose-200/75 hover:text-white">Tutup</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KELOLA PAKET & RIWAYAT PEMBAYARAN
+       ========================================================= -->
+  <div id="billing-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl p-5 bg-[#2A0D19] border border-rose-300/30 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-white">💳 Kelola Paket &amp; Pembayaran</h3>
+        <button onclick="App.closeBillingModal()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">×</button>
+      </div>
+      <div id="billing-summary" class="bg-white/5 border border-amber-400/30 rounded-2xl p-3.5 mb-4"></div>
+      <div class="flex gap-2 mb-5">
+        <button onclick="App.closeBillingModal();App.openPremiumModal();" class="flex-1 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 text-stone-950 text-xs font-extrabold">
+          Upgrade / Perpanjang
+        </button>
+        <button onclick="App.cancelSubscription()" class="px-4 py-2.5 rounded-full border border-red-400/40 bg-red-500/15 text-red-200 text-xs font-bold">
+          Nonaktifkan
+        </button>
+      </div>
+      <div class="text-xs font-bold text-rose-200 mb-2">Riwayat Transaksi</div>
+      <div id="billing-history" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LAYAR KUNCI PIN
+       ========================================================= -->
+  <div id="pin-lock-screen" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 bg-velvet">
+    <div class="w-full max-w-xs glass-card rounded-3xl p-6 text-center">
+      <div class="text-4xl mb-2">🔒</div>
+      <h2 class="text-lg font-extrabold text-white mb-1">Masukkan PIN Privasi</h2>
+      <p class="text-xs text-rose-200/75 mb-4">4 digit angka untuk membuka Rasa &amp; Cerita</p>
+      <input id="unlock-pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••"
+        class="w-full text-center tracking-[0.6em] text-xl px-4 py-3 rounded-2xl bg-black/30 border border-white/20 text-white mb-3 focus:outline-none focus:border-rose-300">
+      <button onclick="App.verifyPin()" class="w-full py-2.5 rounded-full bg-[#E299A8] text-[#2A0D19] font-extrabold text-sm">
+        Buka Aplikasi
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rasaCeritaWebAppV1';
+
+    const QUESTIONS = {
+      deeptalk: [
+        "Apa hal kecil minggu ini yang diam-diam bikin kamu merasa lelah tapi belum sempat kamu ceritakan?",
+        "Di momen seperti apa kamu paling merasa didukung dan dimengerti olehku?",
+        "Apakah ada kekhawatiran soal masa depan kita yang akhir-akhir ini sering terlintas di pikiranmu?",
+        "Jika kita punya satu hari penuh tanpa tanggung jawab dan tanpa HP, hal apa yang paling ingin kamu lakukan bersamaku?",
+        "Menurutmu, hal apa dari komunikasi kita yang sudah sangat baik, dan apa yang masih bisa kita perbaiki pelan-pelan?"
+      ],
+      romantis: [
+        "Kapan terakhir kali kamu merasa benar-benar jatuh cinta lagi padaku?",
+        "Hal sederhana apa yang kulakukan yang paling sering bikin kamu tersenyum sendiri?",
+        "Momen atau kenangan mana dari perjalanan kita yang paling ingin kamu ulang kembali?",
+        "Jika harus menggambarkan hubungan kita dengan satu lagu, lagu apa yang paling cocok menurutmu?",
+        "Pujian seperti apa dariku yang paling bikin hati kamu terasa hangat?"
+      ],
+      aksi: [
+        "Peluk pasanganmu erat-erat selama 15 detik tanpa berbicara sepatah kata pun.",
+        "Tatap mata pasanganmu selama 10 detik, lalu ucapkan satu hal yang paling kamu syukuri darinya hari ini.",
+        "Berikan pijatan lembut di bahu atau punggung pasangan selama 1 menit.",
+        "Bisikkan 1 pujian paling jujur dan manis tepat di telinga pasanganmu.",
+        "Genggam tangan pasanganmu dan cium punggung tangannya sambil tersenyum."
+      ],
+      intim: [
+        "Sentuhan atau pelukan seperti apa dariku yang paling bikin kamu merasa tenang sekaligus diinginkan?",
+        "Momen kemesraan mana yang paling sering terlintas di pikiranmu dan ingin kita ulangi lagi?",
+        "Apa fantasi sederhana atau suasana romantis baru yang diam-diam ingin kamu coba bareng aku?",
+        "Bagian tubuhku yang mana yang paling kamu suka dan paling sering bikin kamu salah fokus?",
+        "Hal kecil apa yang biasanya kulakukan tanpa sadar, tapi menurutmu sangat menggoda atau romantis?",
+        "Kapan waktu favoritmu untuk kita berduaan tanpa gangguan HP atau pekerjaan?",
+        "Apa yang paling kamu rindukan dari momen-momen intim kita saat awal bersama dulu?",
+        "Menurutmu, bagaimana cara terbaik untuk memulai obrolan atau kode saat salah satu dari kita ingin dimanja?",
+        "Kalimat pujian atau bisikan seperti apa yang paling ingin kamu dengar dariku di atas ranjang?",
+        "Apakah ada batasan atau keinginan baru soal keintiman yang ingin kamu ceritakan dengan jujur malam ini?",
+        "Jika kita bisa mewujudkan satu fantasi seks paling liar malam ini tanpa rasa malu, skenario seperti apa yang ada di pikiranmu?",
+        "Apakah ada tempat baru atau suasana berbeda (seperti staycation, kamar mandi, atau di ruang lain) yang pernah kamu bayangkan untuk kita coba?",
+        "Skenario bermain peran (roleplay) atau gaya pakaian seperti apa yang diam-diam paling bikin kamu tergoda?",
+        "Dalam hubungan intim, hal baru apa yang paling ingin kamu eksplorasi bersama tapi selama ini masih ragu untuk mengatakannya?",
+        "Apakah kamu lebih suka momen intim yang penuh gairah dan cepat, atau yang pelan, lembut, dan penuh foreplay panjang?"
+      ]
+    };
+
+    const App = {
+      state: {
+        userProfile: null,
+        isPremium: false,
+        subscription: null,
+        paymentHistory: [],
+        category: 'deeptalk',
+        currentText: QUESTIONS.deeptalk[0],
+        customQuestions: [],
+        customIntimateQuestions: [],
+        secretQuestions: {
+          maleToFemale: [],
+          femaleToMale: [],
+          maleToFemaleIntim: [],
+          femaleToMaleIntim: []
+        },
+        memories: [],
+        streak: 1,
+        lastActiveDate: null,
+        pin: null,
+        bedtime: false,
+        rainPlaying: false,
+        audioCtx: null,
+        rainSource: null,
+        selectedPlan: 'yearly'
+      },
+      _pinUnlocked: false,
+
+      init() {
+        this.load();
+        this.updateStreak();
+        this.bindEvents();
+        this.render();
+      },
+
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          this.state = {
+            ...this.state,
+            ...saved,
+            secretQuestions: {
+              maleToFemale: [],
+              femaleToMale: [],
+              maleToFemaleIntim: [],
+              femaleToMaleIntim: [],
+              ...(saved.secretQuestions || {})
+            }
+          };
+        } catch (err) {
+          console.warn('Gagal memuat data:', err);
+        }
+      },
+
+      save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            userProfile: this.state.userProfile,
+            isPremium: this.state.isPremium,
+            subscription: this.state.subscription,
+            paymentHistory: this.state.paymentHistory,
+            customQuestions: this.state.customQuestions,
+            customIntimateQuestions: this.state.customIntimateQuestions,
+            secretQuestions: this.state.secretQuestions,
+            memories: this.state.memories,
+            streak: this.state.streak,
+            lastActiveDate: this.state.lastActiveDate,
+            pin: this.state.pin
+          }));
+        } catch (err) {
+          console.warn('Gagal menyimpan data:', err);
+        }
+      },
+
+      updateStreak() {
+        const today = new Date().toISOString().slice(0, 10);
+        if (this.state.lastActiveDate === today) return;
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        this.state.streak = this.state.lastActiveDate === yesterday ? this.state.streak + 1 : 1;
+        this.state.lastActiveDate = today;
+        this.save();
+      },
+
+      bindEvents() {
+        document.querySelectorAll('input[name="login-status"]').forEach((radio) => {
+          radio.addEventListener('change', (e) => {
+            const isNikah = e.target.value === 'nikah';
+            document.getElementById('role-label-male').textContent = isNikah ? '👨 Suami' : '👦 Pacar Laki-laki';
+            document.getElementById('role-label-female').textContent = isNikah ? '👩 Istri' : '👧 Pacar Perempuan';
+          });
+        });
+
+        const form = document.getElementById('login-form');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const userName = document.getElementById('login-user').value.trim();
+            const partnerName = document.getElementById('login-partner').value.trim();
+            const status = document.querySelector('input[name="login-status"]:checked')?.value || 'nikah';
+            const role = document.querySelector('input[name="login-role"]:checked')?.value || 'male';
+            const roomCode = (document.getElementById('login-room').value.trim() || 'LOKAL').toUpperCase();
+            if (!email || !userName || !partnerName) {
+              this.toast('Mohon lengkapi semua data.');
+              return;
+            }
+            this.state.userProfile = { email, userName, partnerName, status, role, roomCode };
+            this.save();
+            this.toast(`Selamat datang, ${userName} & ${partnerName}!`);
+            this.render();
+          });
+        }
+      },
+
+      getRoleLabels() {
+        const p = this.state.userProfile || { status: 'nikah', role: 'male' };
+        const isNikah = p.status === 'nikah';
+        const isMale = p.role !== 'female';
+        return {
+          isMale,
+          self: isMale ? (isNikah ? 'Suami' : 'Pacar Laki-laki') : (isNikah ? 'Istri' : 'Pacar Perempuan'),
+          partner: isMale ? (isNikah ? 'Istri' : 'Pacar Perempuan') : (isNikah ? 'Suami' : 'Pacar Laki-laki'),
+          selfKey: isMale ? 'maleToFemale' : 'femaleToMale',
+          partnerKey: isMale ? 'femaleToMale' : 'maleToFemale',
+          selfIntimKey: isMale ? 'maleToFemaleIntim' : 'femaleToMaleIntim',
+          partnerIntimKey: isMale ? 'femaleToMaleIntim' : 'maleToFemaleIntim'
+        };
+      },
+
+      logoutProfile() {
+        this.state.userProfile = null;
+        this.save();
+        this.render();
+      },
+
+      toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(this._t);
+        this._t = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2500);
+      },
+
+      render() {
+        const loginScreen = document.getElementById('login-screen');
+        const appShell = document.getElementById('app-shell');
+        const pinScreen = document.getElementById('pin-lock-screen');
+
+        if (!this.state.userProfile) {
+          loginScreen.classList.remove('hidden');
+          appShell.classList.add('hidden');
+          pinScreen.classList.add('hidden');
+          return;
+        }
+
+        loginScreen.classList.add('hidden');
+        appShell.classList.remove('hidden');
+
+        if (this.state.pin && !this._pinUnlocked) {
+          pinScreen.classList.remove('hidden');
+          pinScreen.classList.add('flex');
+        } else {
+          pinScreen.classList.add('hidden');
+          pinScreen.classList.remove('flex');
+        }
+
+        const p = this.state.userProfile;
+        const rl = this.getRoleLabels();
+        document.getElementById('profile-greeting').textContent = `${p.userName} (${rl.self}) & ${p.partnerName} • ${p.status === 'nikah' ? '💍 Menikah' : '💕 Pacaran'}`;
+        document.getElementById('streak-badge').textContent = `🔥 Streak ${this.state.streak} Malam`;
+
+        const roomBadge = document.getElementById('room-code-badge');
+        if (roomBadge) roomBadge.textContent = `Kode: ${p.roomCode || 'LOKAL'}`;
+        const roleDesc = document.getElementById('custom-role-desc');
+        if (roleDesc) roleDesc.textContent = `Pertanyaan rahasia dari ${rl.self} → ${rl.partner} (disimpan terpisah di perangkat ini).`;
+        const intimLabel = document.getElementById('custom-intimate-label');
+        if (intimLabel) intimLabel.textContent = `🔥 Tambah Intim (${rl.self} → ${rl.partner})`;
+
+        const premBadge = document.getElementById('premium-badge');
+        const intimBtn = document.getElementById('cat-btn-intim');
+        if (this.state.isPremium) {
+          premBadge.textContent = '👑 Premium Aktif';
+          premBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40 hover:bg-amber-400/30 transition';
+          intimBtn.textContent = '🔥 Obrolan Intim';
+        } else {
+          premBadge.textContent = 'Free Plan • Kelola';
+          premBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-rose-100 border border-white/15 hover:bg-white/15 transition';
+          intimBtn.textContent = '👑 Obrolan Intim (Pro)';
+        }
+
+        document.getElementById('btn-rain').textContent = this.state.rainPlaying ? '🌧️ Hujan: ON' : '🌧️ Hujan: OFF';
+        document.getElementById('btn-bedtime').textContent = this.state.bedtime ? '🕯️ Redup: ON' : '🕯️ Redup: OFF';
+        document.getElementById('bedtime-overlay').style.opacity = this.state.bedtime ? '1' : '0';
+
+        const pinInput = document.getElementById('pin-input');
+        const pinBtn = document.getElementById('btn-pin-toggle');
+        if (this.state.pin) {
+          pinInput.classList.add('hidden');
+          pinBtn.textContent = 'Hapus PIN';
+        } else {
+          pinInput.classList.remove('hidden');
+          pinBtn.textContent = 'Aktifkan PIN';
+        }
+
+        const myCustomList = this.state.secretQuestions[rl.selfKey] || [];
+        const myIntimList = this.state.secretQuestions[rl.selfIntimKey] || [];
+        document.getElementById('custom-count').textContent = `${myCustomList.length} pertanyaan rahasia (${rl.self} → ${rl.partner}) tersimpan.`;
+        const customIntimCountEl = document.getElementById('custom-intimate-count');
+        if (customIntimCountEl) {
+          customIntimCountEl.textContent = `${myIntimList.length} pertanyaan intim rahasia (${rl.self} → ${rl.partner}) tersimpan.`;
+        }
+
+        this.renderMemories();
+        this.renderCategoryButtons();
+      },
+
+      renderCategoryButtons() {
+        document.querySelectorAll('.cat-btn').forEach((btn) => {
+          const active = btn.dataset.cat === this.state.category;
+          if (active) {
+            btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#E299A8] text-[#2A0D19] transition shadow';
+          } else if (btn.dataset.cat === 'intim') {
+            btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-rose-900/70 text-rose-100 border border-rose-400/30 hover:bg-rose-800/80 transition';
+          } else {
+            btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/10 text-rose-100 hover:bg-white/15 transition';
+          }
+        });
+      },
+
+      selectCategory(cat) {
+        this.state.category = cat;
+        this.renderCategoryButtons();
+        this.nextCard();
+      },
+
+      nextCard() {
+        const badge = document.getElementById('card-badge');
+        const textEl = document.getElementById('card-text');
+        const cta = document.getElementById('premium-cta-wrap');
+        const customIntimBox = document.getElementById('custom-intimate-box');
+        const cat = this.state.category;
+
+        if (cat === 'intim' && !this.state.isPremium) {
+          badge.textContent = '👑 Obrolan Intim (Premium)';
+          textEl.textContent = '🔒 Koleksi 15+ pertanyaan Obrolan Intim & fantasi khusus pasutri terkunci. Aktifkan paket Premium untuk membuka seluruh isi.';
+          cta.classList.remove('hidden');
+          if (customIntimBox) customIntimBox.classList.add('hidden');
+          this.state.currentText = '';
+          return;
+        }
+
+        cta.classList.add('hidden');
+        if (customIntimBox) {
+          if (cat === 'intim' && this.state.isPremium) {
+            customIntimBox.classList.remove('hidden');
+          } else {
+            customIntimBox.classList.add('hidden');
+          }
+        }
+
+        let pool = [];
+        if (cat === 'deeptalk') {
+          badge.textContent = '💬 Deep Talk';
+          pool = QUESTIONS.deeptalk;
+        } else if (cat === 'romantis') {
+          badge.textContent = '💕 Romantis';
+          pool = QUESTIONS.romantis;
+        } else if (cat === 'aksi') {
+          badge.textContent = '💌 Tantangan Manis';
+          pool = QUESTIONS.aksi;
+        } else if (cat === 'intim') {
+          const rl = this.getRoleLabels();
+          const partnerIntim = this.state.secretQuestions[rl.partnerIntimKey] || [];
+          badge.textContent = `🔥 Obrolan Intim (untuk ${rl.self})`;
+          pool = [...QUESTIONS.intim, ...this.state.customIntimateQuestions, ...partnerIntim];
+        } else {
+          const rl = this.getRoleLabels();
+          const partnerGeneral = this.state.secretQuestions[rl.partnerKey] || [];
+          badge.textContent = `✍️ Dari ${rl.partner} → ${rl.self}`;
+          pool = [...this.state.customQuestions, ...partnerGeneral];
+          if (pool.length === 0) {
+            textEl.textContent = `Belum ada pertanyaan rahasia dari ${rl.partner}. Gunakan tombol "Tempel dari Pasangan" untuk memasukkan kode pertanyaan dari HP pasangan!`;
+            this.state.currentText = '';
+            return;
+          }
+        }
+
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        this.state.currentText = picked;
+        textEl.classList.remove('card-anim');
+        void textEl.offsetWidth;
+        textEl.classList.add('card-anim');
+        textEl.textContent = picked;
+      },
+
+      toggleRain() {
+        if (this.state.rainPlaying) {
+          try {
+            if (this.state.rainSource) this.state.rainSource.stop();
+            if (this.state.audioCtx) this.state.audioCtx.close();
+          } catch (_) {}
+          this.state.rainPlaying = false;
+          this.toast('Suara hujan dimatikan.');
+        } else {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+            const size = 2 * ctx.sampleRate;
+            const buf = ctx.createBuffer(1, size, ctx.sampleRate);
+            const out = buf.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < size; i++) {
+              const w = Math.random() * 2 - 1;
+              out[i] = (last + 0.02 * w) / 1.02;
+              last = out[i];
+              out[i] *= 0.8;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.loop = true;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 650;
+            const gain = ctx.createGain();
+            gain.gain.value = 0.22;
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start(0);
+            this.state.audioCtx = ctx;
+            this.state.rainSource = src;
+            this.state.rainPlaying = true;
+            this.toast('Suara hujan lembut diputar.');
+          } catch (_) {
+            this.toast('Audio tidak didukung oleh browser.');
+          }
+        }
+        this.render();
+      },
+
+      toggleBedtime() {
+        this.state.bedtime = !this.state.bedtime;
+        this.toast(this.state.bedtime ? 'Mode Redup Malam aktif.' : 'Mode Redup Malam nonaktif.');
+        this.render();
+      },
+
+      spinTurn() {
+        const banner = document.getElementById('spin-banner');
+        banner.classList.remove('hidden');
+        const p = this.state.userProfile;
+        let i = 0;
+        const timer = setInterval(() => {
+          banner.textContent = i % 2 === 0 ? `Mengundi... ${p.userName}` : `Mengundi... ${p.partnerName}`;
+          i++;
+          if (i > 7) {
+            clearInterval(timer);
+            const winner = Math.random() < 0.5 ? p.userName : p.partnerName;
+            banner.textContent = `✨ Giliran menjawab duluan: ${winner}`;
+          }
+        }, 85);
+      },
+
+      shareQuestion() {
+        const text = this.state.currentText || 'Yuk ngobrol santai malam ini lewat Rasa & Cerita!';
+        if (navigator.share) {
+          navigator.share({ title: 'Rasa & Cerita', text }).catch(() => {});
+        } else {
+          const el = document.createElement('textarea');
+          el.value = `Rasa & Cerita:\n"${text}"`;
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand('copy');
+          document.body.removeChild(el);
+          this.toast('Pertanyaan disalin! Siap ditempel di WhatsApp.');
+        }
+      },
+
+      addCustomQuestion() {
+        const input = document.getElementById('custom-input');
+        const val = input.value.trim();
+        if (!val) {
+          this.toast('Tulis pertanyaan terlebih dahulu.');
+          return;
+        }
+        const rl = this.getRoleLabels();
+        this.state.secretQuestions[rl.selfKey].unshift(val);
+        input.value = '';
+        this.save();
+        this.render();
+        this.toast(`Pertanyaan rahasia (${rl.self} → ${rl.partner}) disimpan!`);
+      },
+
+      addCustomIntimateQuestion() {
+        const input = document.getElementById('custom-intimate-input');
+        const val = input.value.trim();
+        if (!val) {
+          this.toast('Tulis pertanyaan intim terlebih dahulu.');
+          return;
+        }
+        const rl = this.getRoleLabels();
+        this.state.secretQuestions[rl.selfIntimKey].unshift(val);
+        input.value = '';
+        this.save();
+        this.render();
+        this.toast(`Pertanyaan intim rahasia (${rl.self} → ${rl.partner}) ditambahkan!`);
+      },
+
+      copySyncCode(type) {
+        const rl = this.getRoleLabels();
+        const key = type === 'intim' ? rl.selfIntimKey : rl.selfKey;
+        const list = this.state.secretQuestions[key] || [];
+        if (list.length === 0) {
+          this.toast('Belum ada pertanyaan rahasia untuk dibagikan.');
+          return;
+        }
+        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+          type,
+          from: rl.selfKey,
+          room: this.state.userProfile?.roomCode || 'LOKAL',
+          questions: list
+        }))));
+        const el = document.createElement('textarea');
+        el.value = payload;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        this.toast('Kode pertanyaan rahasia disalin! Kirim ke HP pasangan.');
+      },
+
+      importSyncCode() {
+        const box = document.getElementById('sync-import-input');
+        if (box.classList.contains('hidden')) {
+          box.classList.remove('hidden');
+          box.focus();
+          this.toast('Tempel kode dari pasangan lalu klik lagi tombol Tempel.');
+          return;
+        }
+        const raw = box.value.trim();
+        if (!raw) {
+          box.classList.add('hidden');
+          return;
+        }
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+          const rl = this.getRoleLabels();
+          const targetKey = decoded.type === 'intim' ? rl.partnerIntimKey : rl.partnerKey;
+          if (!Array.isArray(decoded.questions) || decoded.questions.length === 0) {
+            throw new Error('empty');
+          }
+          const existing = new Set(this.state.secretQuestions[targetKey] || []);
+          decoded.questions.forEach((q) => existing.add(q));
+          this.state.secretQuestions[targetKey] = Array.from(existing);
+          this.save();
+          box.value = '';
+          box.classList.add('hidden');
+          this.toast(`✅ ${decoded.questions.length} pertanyaan rahasia dari ${rl.partner} berhasil masuk!`);
+        } catch (_) {
+          this.toast('Kode tidak valid. Pastikan salin seluruh kode dari HP pasangan.');
+        }
+      },
+
+      saveCurrentToMemory() {
+        if (!this.state.currentText) {
+          this.toast('Tidak ada pertanyaan aktif untuk disimpan.');
+          return;
+        }
+        this.state.memories.unshift({
+          text: this.state.currentText,
+          date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+        });
+        this.save();
+        this.renderMemories();
+        this.toast('Pertanyaan disimpan ke Jurnal Memori!');
+      },
+
+      addMemory() {
+        const input = document.getElementById('memory-input');
+        const val = input.value.trim();
+        if (!val) {
+          this.toast('Tulis momen terlebih dahulu.');
+          return;
+        }
+        this.state.memories.unshift({
+          text: val,
+          date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+        });
+        input.value = '';
+        this.save();
+        this.renderMemories();
+        this.toast('Memori berhasil disimpan!');
+      },
+
+      deleteMemory(idx) {
+        this.state.memories.splice(idx, 1);
+        this.save();
+        this.renderMemories();
+      },
+
+      renderMemories() {
+        const wrap = document.getElementById('memory-list');
+        if (!wrap) return;
+        if (this.state.memories.length === 0) {
+          wrap.innerHTML = '<p class="text-xs text-rose-200/50 text-center py-3">Belum ada memori tersimpan.</p>';
+          return;
+        }
+        wrap.innerHTML = this.state.memories.map((m, i) => `
+          <div class="flex items-start justify-between gap-3 bg-white/5 border border-white/10 rounded-xl p-3">
+            <div class="text-xs sm:text-sm text-rose-50 leading-relaxed">
+              <div>${m.text}</div>
+              <div class="text-[10px] text-rose-200/60 mt-1">${m.date}</div>
+            </div>
+            <button onclick="App.deleteMemory(${i})" class="text-rose-200/60 hover:text-red-300 text-xs font-bold shrink-0">Hapus</button>
+          </div>
+        `).join('');
+      },
+
+      togglePin() {
+        if (this.state.pin) {
+          this.state.pin = null;
+          this._pinUnlocked = false;
+          this.save();
+          this.render();
+          this.toast('Kunci PIN dinonaktifkan.');
+          return;
+        }
+        const val = document.getElementById('pin-input').value.trim();
+        if (!/^\d{4}$/.test(val)) {
+          this.toast('PIN harus tepat 4 digit angka.');
+          return;
+        }
+        this.state.pin = val;
+        this._pinUnlocked = true;
+        document.getElementById('pin-input').value = '';
+        this.save();
+        this.render();
+        this.toast('Kunci PIN 4 digit diaktifkan!');
+      },
+
+      verifyPin() {
+        const val = document.getElementById('unlock-pin-input').value.trim();
+        if (val === this.state.pin) {
+          this._pinUnlocked = true;
+          document.getElementById('unlock-pin-input').value = '';
+          this.render();
+        } else {
+          this.toast('PIN salah, coba lagi.');
+        }
+      },
+
+      openPremiumModal() {
+        const m = document.getElementById('premium-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        this.selectPlan(this.state.selectedPlan);
+      },
+
+      closePremiumModal() {
+        const m = document.getElementById('premium-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      },
+
+      selectPlan(plan) {
+        this.state.selectedPlan = plan;
+        const y = document.getElementById('plan-yearly');
+        const l = document.getElementById('plan-lifetime');
+        const btn = document.getElementById('btn-pay-submit');
+        y.className = plan === 'yearly'
+          ? 'p-3 rounded-2xl border border-amber-400 bg-amber-400/15 transition'
+          : 'p-3 rounded-2xl border border-white/15 bg-white/5 transition';
+        l.className = plan === 'lifetime'
+          ? 'p-3 rounded-2xl border border-amber-400 bg-amber-400/15 relative transition'
+          : 'p-3 rounded-2xl border border-white/15 bg-white/5 relative transition';
+        btn.textContent = plan === 'yearly'
+          ? 'Bayar Sekarang • Rp25.000 / tahun'
+          : 'Bayar Sekarang • Rp49.000 (Sekali Bayar)';
+      },
+
+      async processCheckout() {
+        const btn = document.getElementById('btn-pay-submit');
+        const amount = this.state.selectedPlan === 'yearly' ? 25000 : 49000;
+        const planLabel = this.state.selectedPlan === 'yearly' ? 'Paket Tahunan' : 'Paket Seumur Hidup';
+        btn.disabled = true;
+        btn.textContent = 'Menghubungkan ke Midtrans...';
+
+        try {
+          // =========================================================
+          // [WAJIB GANTI 2]: Ganti NAMA-BACKEND-ANDA dengan nama proyek Vercel Backend Anda
+          // (Contoh: https://rasa-cerita-backend.vercel.app/api/create-transaction)
+          // =========================================================
+          const res = await fetch('https://https://rasa-cerita-backend-wrpr.vercel.app/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              plan: this.state.selectedPlan,
+              email: this.state.userProfile?.email,
+              name: this.state.userProfile?.userName
+            })
+          });
+          const data = await res.json();
+
+          if (!window.snap || !data.token) {
+            throw new Error('Token pembayaran belum tersedia');
+          }
+
+          window.snap.pay(data.token, {
+            onSuccess: (result) => {
+              btn.disabled = false;
+              this.selectPlan(this.state.selectedPlan);
+              this.recordTx(planLabel, amount, result.payment_type || 'QRIS/E-Wallet', 'Berhasil');
+              this.state.isPremium = true;
+              this.save();
+              this.closePremiumModal();
+              this.render();
+              if (this.state.category === 'intim') this.nextCard();
+              this.toast('✅ Pembayaran sukses! Obrolan Intim terbuka.');
+            },
+            onPending: () => {
+              btn.disabled = false;
+              this.selectPlan(this.state.selectedPlan);
+              this.toast('Menunggu pembayaran selesai...');
+            },
+            onError: () => {
+              btn.disabled = false;
+              this.selectPlan(this.state.selectedPlan);
+              this.toast('Pembayaran gagal atau dibatalkan.');
+            },
+            onClose: () => {
+              btn.disabled = false;
+              this.selectPlan(this.state.selectedPlan);
+            }
+          });
+        } catch (err) {
+          console.error(err);
+          btn.disabled = false;
+          this.selectPlan(this.state.selectedPlan);
+          this.toast('Gagal terhubung ke server pembayaran. Pastikan Client Key & URL Vercel sudah benar.');
+        }
+      },
+
+      claimVoucher() {
+        const input = document.getElementById('voucher-input');
+        const code = input.value.trim().toUpperCase();
+        if (code !== 'PASUTRI18' && code !== 'RASAINTIM') {
+          this.toast('Kode voucher tidak valid. Coba PASUTRI18.');
+          return;
+        }
+        input.value = '';
+        this.recordTx(`Voucher (${code})`, 0, 'Kode Voucher', 'Berhasil');
+        this.state.isPremium = true;
+        this.save();
+        this.closePremiumModal();
+        this.render();
+        if (this.state.category === 'intim') this.nextCard();
+        this.toast('👑 Voucher berhasil! Obrolan Intim terbuka.');
+      },
+
+      recordTx(plan, amount, method, status) {
+        const now = new Date();
+        const tx = {
+          id: 'RC-' + now.getTime().toString().slice(-6),
+          plan,
+          amount,
+          method,
+          status,
+          date: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+          expiresAt: plan.includes('Tahunan')
+            ? new Date(now.getTime() + 365 * 86400000).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+            : 'Seumur Hidup'
+        };
+        this.state.subscription = tx;
+        this.state.paymentHistory.unshift(tx);
+        this.save();
+      },
+
+      openBillingModal() {
+        const m = document.getElementById('billing-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        const sum = document.getElementById('billing-summary');
+        const hist = document.getElementById('billing-history');
+        if (this.state.isPremium && this.state.subscription) {
+          const s = this.state.subscription;
+          sum.innerHTML = `
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-sm font-extrabold text-amber-200">👑 ${s.plan}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold">AKTIF</span>
+            </div>
+            <div class="text-xs text-rose-100/85 space-y-0.5">
+              <div>ID: <b>${s.id}</b> • Metode: <b>${s.method}</b></div>
+              <div>Nominal: <b>Rp${s.amount.toLocaleString('id-ID')}</b> • Berlaku: <b>${s.expiresAt}</b></div>
+            </div>
+          `;
+        } else {
+          sum.innerHTML = '<div class="text-sm font-bold text-white">Free Plan</div><div class="text-xs text-rose-200/70 mt-0.5">Upgrade untuk membuka Obrolan Intim (18+ Pasutri).</div>';
+        }
+        if (this.state.paymentHistory.length === 0) {
+          hist.innerHTML = '<p class="text-xs text-rose-200/50 text-center py-3">Belum ada riwayat transaksi.</p>';
+        } else {
+          hist.innerHTML = this.state.paymentHistory.map((tx) => `
+            <div class="flex justify-between items-center bg-white/5 border border-white/10 rounded-xl p-2.5">
+              <div>
+                <div class="text-xs font-bold text-white">${tx.plan} • ${tx.method}</div>
+                <div class="text-[10px] text-rose-200/70">${tx.date} • ${tx.id}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-amber-200">Rp${tx.amount.toLocaleString('id-ID')}</div>
+                <div class="text-[10px] text-emerald-300">${tx.status}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      },
+
+      closeBillingModal() {
+        const m = document.getElementById('billing-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      },
+
+      cancelSubscription() {
+        this.state.isPremium = false;
+        this.state.subscription = null;
+        this.save();
+        this.render();
+        this.openBillingModal();
+        this.toast('Langganan Premium dinonaktifkan.');
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
+
+```
