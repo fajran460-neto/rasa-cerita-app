@@ -44,7 +44,6 @@ export default async function handler(req, res) {
       });
     }
     return res.status(200).json({ orderId, token: data.token, redirect_url: data.redirect_url });
-  } catch (err) {
-    return res.status(500).json({ error: 'Gagal membuat transaksi Midtrans' });
+  }   } catch (err) {
+    return res.status(500).json({ error: 'Error detail: ' + err.message });
   }
-}
