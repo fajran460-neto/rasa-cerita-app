@@ -6,11 +6,16 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
+  const serverKey = (process.env.MIDTRANS_SERVER_KEY || '').trim();
+  if (!serverKey) {
+    return res.status(500).json({ error: 'MIDTRANS_SERVER_KEY kosong di Vercel! Pastikan sudah Save & Redeploy.' });
+  }
+
   const { plan, email, name } = req.body;
   const grossAmount = plan === 'lifetime' ? 49000 : 25000;
   const orderId = 'RC-' + Date.now();
 
-  const authString = Buffer.from(process.env.MIDTRANS_SERVER_KEY + ':').toString('base64');
+  const authString = Buffer.from(serverKey + ':').toString('base64');
 
   try {
     const response = await fetch('https://app.midtrans.com/snap/v1/transactions', {
@@ -34,7 +39,9 @@ export default async function handler(req, res) {
 
     const data = await response.json();
     if (!data.token) {
-      return res.status(400).json({ error: JSON.stringify(data) });
+      return res.status(400).json({
+        error: `Midtrans menolak (Key awalan: ${serverKey.slice(0, 12)}..., panjang: ${serverKey.length}): ${JSON.stringify(data)}`
+      });
     }
     return res.status(200).json({ orderId, token: data.token, redirect_url: data.redirect_url });
   } catch (err) {
